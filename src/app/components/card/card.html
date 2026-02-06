@@ -1,0 +1,56 @@
+
+<div class="card rounded-4 shadow-sm h-100 position-relative">
+  @if(product.stock > 0) {
+    <div class="badge rounded-pill bg-success text-white position-absolute top-0 start-0 z-3 m-3 px-3 py-2 shadow">
+      In Stock
+    </div>
+  } @else {
+    <div class="badge rounded-pill bg-danger text-white position-absolute top-0 start-0 z-3 m-3 px-3 py-2 shadow">
+      Out of Stock
+    </div>
+  }
+  
+  <!-- Quick Add to Cart Button -->
+  @if(product.stock > 0) {
+    <button class="btn btn-dark btn-sm rounded-circle position-absolute top-0 end-0 z-3 m-3 shadow quick-add-btn"
+            (click)="addToCart($event)"
+            title="Add to Cart">
+      @if(showAdded) {
+        <i class="fa-solid fa-check"></i>
+      } @else {
+        <i class="fa-solid fa-cart-plus"></i>
+      }
+    </button>
+  }
+
+  <div class="product-img overflow-hidden rounded-top-4" style="height: 250px">
+    <img [src]="product.thumbnail" class="card-img-top w-100 h-100 p-2" style="object-fit: contain" [alt]="product.title" />
+  </div>
+
+  <div class="card-body position-relative pb-5">
+    
+    <div class="card-header row g-0 mb-2">
+      <h5 class="card-title col-8 text-truncate">{{ product.title }}</h5>
+      <h5 class="card-price col-4 text-end text-nowrap text-dark">
+        {{ product.price | currency }}
+      </h5>
+    </div>
+
+    <div class="card-section">
+      <p class="product-description text-secondary small text-truncate">
+        {{ product.description }}
+      </p>
+      
+      <div class="product-stars mb-3">
+        @for (star of [1, 2, 3, 4, 5]; track star) {
+          <i [class]="star <= product.rating ? 'fa-solid fa-star text-warning' : 'fa-regular fa-star text-warning'"></i>
+        }
+      </div>
+    </div>
+
+    <a [routerLink]="['/product', product.id]" 
+       class="btn btn-dark rounded-pill position-absolute bottom-0 start-0 end-0 m-3">
+       Product Details
+    </a>
+  </div>
+</div>

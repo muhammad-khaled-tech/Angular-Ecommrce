@@ -3,6 +3,8 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
+    "resolveJsonModule": true,
+  "allowSyntheticDefaultImports": true,
     "outDir": "./out-tsc/app",
     "types": [
       "node"
@@ -13,5 +15,6 @@
   ],
   "exclude": [
     "src/**/*.spec.ts"
-  ]
+  ],
+
 }
